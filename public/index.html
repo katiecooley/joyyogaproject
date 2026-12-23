@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Joy Yoga Project &middot; Katonah Yoga&reg; in Spokane, WA</title>
-<meta name="description" content="Katonah Yoga® with Dr. Katie Cooley — a somatic resourcing practice in Spokane, WA. Weekly classes at 214 E 13th Ave.">
+<meta name="description" content="Katonah Yoga® with Dr. Katie Cooley — a somatic resourcing practice in Spokane, WA. Classes at 1328 S Southeast Blvd, Spokane.">
 <meta property="og:title" content="Joy Yoga Project — Katonah Yoga® in Spokane, WA">
-<meta property="og:description" content="A somatic resourcing practice with Dr. Katie Cooley. Weekly classes at 214 E 13th Ave, Spokane.">
+<meta property="og:description" content="A somatic resourcing practice with Dr. Katie Cooley. Classes at 1328 S Southeast Blvd, Spokane.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -464,6 +464,19 @@
     font-weight: 600;
   }
   .pricing-value .price { color: var(--accent); margin-right: 0.5rem; }
+  .location {
+    border-left: 3px solid var(--accent);
+    padding: 0.25rem 0 0.25rem 1.25rem;
+    margin: -1rem 0 2.75rem;
+    max-width: 60ch;
+  }
+  .location-label {
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.16em;
+    color: var(--accent); font-weight: 500; margin-bottom: 0.5rem;
+  }
+  .location p { font-size: 0.94rem; color: var(--ink-soft); line-height: 1.65; margin-bottom: 0.4rem; }
+  .location a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent-soft); font-weight: 500; }
+  .location a:hover { color: var(--accent); }
   .signup {
     margin-top: 2rem;
     font-size: 0.9rem;
@@ -713,12 +726,18 @@
 <section id="schedule" class="schedule">
   <div class="schedule-wide">
     <div class="section-label">Schedule</div>
-    <h2 class="section-title">Monthly classes.</h2>
-    <p class="schedule-lead">Schedules are set monthly.</p>
+    <h2 class="section-title">Classes.</h2>
+    <p class="schedule-lead">Schedules are set three months at a time. Winter 2027, beginning January 4: Mondays 8:00 am &middot; Wednesdays 8:00 am &middot; Fridays 12:00 pm &middot; Saturdays 9:30 am.</p>
+
+    <div class="location">
+      <div class="location-label">New location</div>
+      <p><a href="https://www.google.com/maps/search/?api=1&amp;query=1328+S+Southeast+Blvd%2C+Spokane%2C+WA+99202" target="_blank" rel="noopener">1328 S Southeast Blvd, Spokane, WA 99202</a> (inside Cornerbooth Media)</p>
+      <p>We&rsquo;ll be using the northeast corner of the building. There is plenty of free parking, but space is limited &mdash; more info coming soon.</p>
+    </div>
 
     <div class="month-nav">
       <button class="arrow" data-dir="-1" aria-label="Previous month">&larr; Previous</button>
-      <div class="month-label" id="month-label">November 2026</div>
+      <div class="month-label" id="month-label">January 2027</div>
       <button class="arrow" data-dir="1" aria-label="Next month">Next &rarr;</button>
     </div>
 
@@ -904,7 +923,7 @@
     </div>
 
     <!-- ── NOVEMBER 2026 ───────────────────────── -->
-    <div class="month-view active" data-label="November 2026">
+    <div class="month-view" data-label="November 2026">
       <div class="cal">
         <div class="cal-day-name">Sun</div>
         <div class="cal-day-name">Mon</div>
@@ -964,6 +983,179 @@
       <p class="schedule-lead">December is a pause. There are no classes this month.</p>
     </div>
 
+    <!-- ── JANUARY 2027 ─────────────────────── -->
+    <div class="month-view active" data-label="January 2027">
+      <div class="cal">
+        <div class="cal-day-name">Sun</div>
+        <div class="cal-day-name">Mon</div>
+        <div class="cal-day-name">Tue</div>
+        <div class="cal-day-name">Wed</div>
+        <div class="cal-day-name">Thu</div>
+        <div class="cal-day-name">Fri</div>
+        <div class="cal-day-name">Sat</div>
+
+        <div class="cal-cell empty"></div>
+        <div class="cal-cell empty"></div>
+        <div class="cal-cell empty"></div>
+        <div class="cal-cell empty"></div>
+        <div class="cal-cell empty"></div>
+        <div class="cal-cell"><div class="cal-num">1</div></div>
+        <div class="cal-cell"><div class="cal-num">2</div></div>
+
+        <div class="cal-cell"><div class="cal-num">3</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">4</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
+        <div class="cal-cell"><div class="cal-num">5</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">6</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
+        <div class="cal-cell"><div class="cal-num">7</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">8</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
+        <div class="cal-cell has-class"><div class="cal-num">9</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
+
+        <div class="cal-cell"><div class="cal-num">10</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">11</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
+        <div class="cal-cell"><div class="cal-num">12</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">13</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
+        <div class="cal-cell"><div class="cal-num">14</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">15</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
+        <div class="cal-cell has-class"><div class="cal-num">16</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
+
+        <div class="cal-cell"><div class="cal-num">17</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">18</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
+        <div class="cal-cell"><div class="cal-num">19</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">20</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
+        <div class="cal-cell"><div class="cal-num">21</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">22</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
+        <div class="cal-cell has-class"><div class="cal-num">23</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
+
+        <div class="cal-cell"><div class="cal-num">24</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">25</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
+        <div class="cal-cell"><div class="cal-num">26</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">27</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
+        <div class="cal-cell"><div class="cal-num">28</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">29</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
+        <div class="cal-cell has-class"><div class="cal-num">30</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
+
+        <div class="cal-cell"><div class="cal-num">31</div></div>
+        <div class="cal-cell empty"></div>
+        <div class="cal-cell empty"></div>
+        <div class="cal-cell empty"></div>
+        <div class="cal-cell empty"></div>
+        <div class="cal-cell empty"></div>
+        <div class="cal-cell empty"></div>
+      </div>
+
+      <p class="signup">Classes are by invitation, and some yoga or other movement experience is required. <a href="mailto:cooley.katherine@gmail.com">Contact me</a> for more information.</p>
+    </div>
+
+    <!-- ── FEBRUARY 2027 ─────────────────────── -->
+    <div class="month-view" data-label="February 2027">
+      <div class="cal">
+        <div class="cal-day-name">Sun</div>
+        <div class="cal-day-name">Mon</div>
+        <div class="cal-day-name">Tue</div>
+        <div class="cal-day-name">Wed</div>
+        <div class="cal-day-name">Thu</div>
+        <div class="cal-day-name">Fri</div>
+        <div class="cal-day-name">Sat</div>
+
+        <div class="cal-cell empty"></div>
+        <div class="cal-cell has-class"><div class="cal-num">1</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
+        <div class="cal-cell"><div class="cal-num">2</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">3</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
+        <div class="cal-cell"><div class="cal-num">4</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">5</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
+        <div class="cal-cell has-class"><div class="cal-num">6</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
+
+        <div class="cal-cell"><div class="cal-num">7</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">8</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
+        <div class="cal-cell"><div class="cal-num">9</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">10</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
+        <div class="cal-cell"><div class="cal-num">11</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">12</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
+        <div class="cal-cell has-class"><div class="cal-num">13</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
+
+        <div class="cal-cell"><div class="cal-num">14</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">15</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
+        <div class="cal-cell"><div class="cal-num">16</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">17</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
+        <div class="cal-cell"><div class="cal-num">18</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">19</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
+        <div class="cal-cell has-class"><div class="cal-num">20</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
+
+        <div class="cal-cell"><div class="cal-num">21</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">22</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
+        <div class="cal-cell"><div class="cal-num">23</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">24</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
+        <div class="cal-cell"><div class="cal-num">25</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">26</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
+        <div class="cal-cell has-class"><div class="cal-num">27</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
+
+        <div class="cal-cell"><div class="cal-num">28</div></div>
+        <div class="cal-cell empty"></div>
+        <div class="cal-cell empty"></div>
+        <div class="cal-cell empty"></div>
+        <div class="cal-cell empty"></div>
+        <div class="cal-cell empty"></div>
+        <div class="cal-cell empty"></div>
+      </div>
+
+      <p class="signup">Classes are by invitation, and some yoga or other movement experience is required. <a href="mailto:cooley.katherine@gmail.com">Contact me</a> for more information.</p>
+    </div>
+
+    <!-- ── MARCH 2027 ─────────────────────── -->
+    <div class="month-view" data-label="March 2027">
+      <div class="cal">
+        <div class="cal-day-name">Sun</div>
+        <div class="cal-day-name">Mon</div>
+        <div class="cal-day-name">Tue</div>
+        <div class="cal-day-name">Wed</div>
+        <div class="cal-day-name">Thu</div>
+        <div class="cal-day-name">Fri</div>
+        <div class="cal-day-name">Sat</div>
+
+        <div class="cal-cell empty"></div>
+        <div class="cal-cell has-class"><div class="cal-num">1</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
+        <div class="cal-cell"><div class="cal-num">2</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">3</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
+        <div class="cal-cell"><div class="cal-num">4</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">5</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
+        <div class="cal-cell has-class"><div class="cal-num">6</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
+
+        <div class="cal-cell"><div class="cal-num">7</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">8</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
+        <div class="cal-cell"><div class="cal-num">9</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">10</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
+        <div class="cal-cell"><div class="cal-num">11</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">12</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
+        <div class="cal-cell has-class"><div class="cal-num">13</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
+
+        <div class="cal-cell"><div class="cal-num">14</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">15</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
+        <div class="cal-cell"><div class="cal-num">16</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">17</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
+        <div class="cal-cell"><div class="cal-num">18</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">19</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
+        <div class="cal-cell has-class"><div class="cal-num">20</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div><div class="cal-marker">Spring equinox</div></div>
+
+        <div class="cal-cell"><div class="cal-num">21</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">22</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
+        <div class="cal-cell"><div class="cal-num">23</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">24</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
+        <div class="cal-cell"><div class="cal-num">25</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">26</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
+        <div class="cal-cell has-class"><div class="cal-num">27</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
+
+        <div class="cal-cell"><div class="cal-num">28</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">29</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
+        <div class="cal-cell"><div class="cal-num">30</div></div>
+        <div class="cal-cell has-class"><div class="cal-num">31</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
+        <div class="cal-cell empty"></div>
+        <div class="cal-cell empty"></div>
+        <div class="cal-cell empty"></div>
+      </div>
+
+      <p class="signup">Classes are by invitation, and some yoga or other movement experience is required. <a href="mailto:cooley.katherine@gmail.com">Contact me</a> for more information.</p>
+    </div>
+
     <script>
       (function () {
         var views = Array.prototype.slice.call(document.querySelectorAll('.month-view'));
@@ -1000,7 +1192,7 @@
   <div class="container">
     <div>
       <div class="name">Joy Yoga Project</div>
-      <div style="margin-top: 0.4rem;">214 E 13th Ave, Spokane, WA 99202</div>
+      <div style="margin-top: 0.4rem;">1328 S Southeast Blvd, Spokane, WA 99202 (inside Cornerbooth Media)</div>
     </div>
     <div style="text-align: right;">
       <div><a href="https://www.instagram.com/joy.yoga.project">Instagram</a> &nbsp;&middot;&nbsp; With <a href="https://scanloncooley.com">Dr. Katie Cooley</a></div>
