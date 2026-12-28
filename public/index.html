@@ -174,7 +174,7 @@
     font-size: 0.92em;
     color: var(--ink);
   }
-  .about .pull {
+  .about .pull, .workshop-sec .pull {
     font-family: 'Fraunces', serif;
     font-weight: 600;
     color: var(--ink);
@@ -643,6 +643,14 @@
   .sessions li { background: var(--accent); color: #fff; padding: 1.25rem 1.1rem; }
   .sessions .s-date { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.15em; opacity: 0.8; margin-bottom: 0.5rem; }
   .sessions .s-topic { font-family: 'Fraunces', serif; font-size: 1.3rem; line-height: 1.2; }
+  .workshop-tagline { font-family: 'Fraunces', serif; font-size: 1.25rem; color: var(--accent); margin: -1rem 0 1.5rem; }
+  .sessions-title { font-family: 'Fraunces', serif; font-weight: 400; font-size: 1.3rem; margin: 2.5rem 0 1.25rem; }
+  .sessions .s-desc { font-size: 0.85rem; line-height: 1.5; margin-top: 0.6rem; opacity: 0.92; }
+  .workshop-cost { margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid var(--line); }
+  .cost-label { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--accent); font-weight: 500; margin-bottom: 0.4rem; }
+  .cost-value { font-family: 'Fraunces', serif; font-size: 1.35rem; font-weight: 600; color: var(--ink); }
+  .workshop-cost p { margin-top: 1rem; font-size: 0.95rem; color: var(--ink-soft); line-height: 1.7; max-width: 60ch; }
+  .workshop-cost a { color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--accent-soft); }
   @media (max-width: 720px) { .sessions { grid-template-columns: repeat(2, 1fr); } }
 
   /* Booking */
@@ -1189,15 +1197,25 @@
   <div class="schedule-wide">
     <div class="section-label">Workshop &middot; February 2027</div>
     <h2 class="section-title">Home Practice Intensive.</h2>
-    <p class="workshop-meta"><strong>Four Sundays in February, 10:00 &ndash; 11:30 am</strong><br>
+    <p class="workshop-tagline">Four Sundays. Four practices. A foundation for wellbeing.</p>
+    <p class="workshop-meta"><strong>Sundays, February 7, 14, 21 &amp; 28 &middot; 10:00 &ndash; 11:30 am</strong><br>
     1328 S Southeast Blvd, Spokane (inside Cornerbooth Media)</p>
-    <p class="workshop-intro">A four-week series of longer sessions, each built around a single theme.</p>
+    <p class="workshop-intro">A personal yoga practice is a somatic resource you can develop for yourself. Yet knowing what to practice, how to use props, and how to adapt a practice to meet your needs can be challenging without guidance.</p>
+    <p class="workshop-intro">Join Katie for a four-week intensive designed to give you a framework to cultivate a meaningful and sustainable home practice.</p>
+    <p class="workshop-intro">Each Sunday, we will explore a distinct practice through the lens of Katonah Yoga&reg;, unpacking the theory, techniques, and underlying intelligence of the postures. Together, we will explore how form, breath, repetition, and the thoughtful use of props can help us develop greater stability, mobility, resilience, and ease.</p>
+    <h3 class="sessions-title">Four practices. Four intentions.</h3>
     <ol class="sessions">
-      <li><div class="s-date">Sun, Feb 7</div><div class="s-topic">Longevity</div></li>
-      <li><div class="s-date">Sun, Feb 14</div><div class="s-topic">Immunity</div></li>
-      <li><div class="s-date">Sun, Feb 21</div><div class="s-topic">Tenacity</div></li>
-      <li><div class="s-date">Sun, Feb 28</div><div class="s-topic">Grounding</div></li>
+      <li><div class="s-date">Sun, Feb 7</div><div class="s-topic">Longevity</div><p class="s-desc">Cultivating the conditions for long-term wellbeing.</p></li>
+      <li><div class="s-date">Sun, Feb 14</div><div class="s-topic">Immunity</div><p class="s-desc">Developing internal space, adaptability, and resilience.</p></li>
+      <li><div class="s-date">Sun, Feb 21</div><div class="s-topic">Tenacity</div><p class="s-desc">Building stability, strength, and capacity.</p></li>
+      <li><div class="s-date">Sun, Feb 28</div><div class="s-topic">Grounding</div><p class="s-desc">Returning to center and establishing a foundation.</p></li>
     </ol>
+    <p class="workshop-intro" style="margin-top:2.25rem">Each participant will receive a beautifully designed collection of illustrated practice cards to support their exploration at home. These cards are yours to keep, revisit, and work with long after the intensive concludes.</p>
+    <p class="workshop-intro"><span class="pull">The intention is not to perfect a series of postures, but to develop a more informed relationship with your body and a practice that can evolve alongside you.</span></p>
+    <div class="workshop-cost">
+      <div><span class="cost-label">Cost</span><span class="cost-value">$50 per session &middot; $180 for all four</span></div>
+      <p>Space is limited, so please book in advance using the steps in <a href="#booking">How to take class</a>. Please book confidently; no refunds are granted. For questions, contact Wendelee at <a href="mailto:wendydaines@gmail.com">wendydaines@gmail.com</a>.</p>
+    </div>
   </div>
 </section>
 
@@ -1211,7 +1229,7 @@
       <li><span class="step-num">3</span><p>In the Venmo note, please include the date of the class you would like to attend.</p></li>
       <li><span class="step-num">4</span><p>You can book anytime before class, but spots are limited, so please book ahead. We will keep track of the date you would like to attend and the date you paid.</p></li>
     </ol>
-    <p class="booking-contact">Questions? Wendy can be reached at <a href="mailto:wendydaines@gmail.com">wendydaines@gmail.com</a>.</p>
+    <p class="booking-contact">Questions? Wendelee can be reached at <a href="mailto:wendydaines@gmail.com">wendydaines@gmail.com</a>.</p>
   </div>
 </section>
 
