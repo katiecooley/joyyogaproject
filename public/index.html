@@ -634,6 +634,45 @@
   }
   .button:hover { background: var(--accent); }
 
+  /* Week view */
+  .week-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+  .wk-label { text-align: center; }
+  .wk-range { font-family: 'Fraunces', serif; font-size: 1.4rem; color: var(--ink); letter-spacing: -0.01em; }
+  .wk-today { margin-top: 0.3rem; background: none; border: none; cursor: pointer; font-family: 'Inter', sans-serif;
+    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); }
+  .wk-arrow { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper);
+    font-size: 1.1rem; color: var(--ink); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+  .wk-arrow:hover:not([disabled]) { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .wk-arrow[disabled] { opacity: 0.25; cursor: not-allowed; }
+  .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.6rem; }
+  .day { background: var(--paper-alt); border-radius: 10px; padding: 0.9rem 0.7rem 1rem; min-height: 150px; display: flex; flex-direction: column; gap: 0.5rem; }
+  .day.is-empty { background: transparent; border: 1px dashed var(--line); }
+  .day.is-today { box-shadow: inset 0 0 0 2px var(--accent); }
+  .day-head { display: flex; flex-direction: column; margin-bottom: 0.25rem; }
+  .day-name { font-family: 'Inter', sans-serif; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--ink-soft); }
+  .day-num { font-family: 'Fraunces', serif; font-size: 1.6rem; line-height: 1.1; color: var(--ink); }
+  .day.is-empty .day-num { color: var(--ink-soft); opacity: 0.6; }
+  .day-none { font-size: 0.72rem; color: var(--ink-soft); opacity: 0.6; }
+  .slot { display: flex; flex-direction: column; background: var(--paper); border-radius: 8px; padding: 0.55rem 0.6rem; text-decoration: none; color: var(--ink);
+    border-left: 3px solid var(--ink); }
+  .slot-time { font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 600; }
+  .slot-title { font-size: 0.72rem; color: var(--ink-soft); margin-top: 0.1rem; }
+  .slot-note { font-family: 'Fraunces', serif; font-size: 0.85rem; font-weight: 600; margin-top: 0.15rem; }
+  .slot.workshop { background: var(--accent); color: #fff; border-left-color: var(--accent); transition: transform .2s; }
+  .slot.workshop .slot-title { color: rgba(255,255,255,0.85); }
+  .slot.workshop:hover { transform: translateY(-2px); }
+  .slot.canceled .slot-time { text-decoration: line-through; color: var(--ink-soft); }
+  .day-marker { font-family: 'Fraunces', serif; font-size: 0.75rem; font-weight: 600; color: var(--accent); margin-top: auto; }
+  @media (max-width: 760px) {
+    .week { grid-template-columns: 1fr; gap: 0.5rem; }
+    .day { min-height: 0; flex-direction: row; flex-wrap: wrap; align-items: center; padding: 0.8rem 1rem; }
+    .day-head { flex-direction: row; align-items: baseline; gap: 0.5rem; width: 5.5rem; margin: 0; }
+    .day-num { font-size: 1.3rem; }
+    .slot { flex: 1; min-width: 9rem; }
+    .day.is-empty { padding: 0.5rem 1rem; }
+    .wk-range { font-size: 1.15rem; }
+  }
+
   /* Workshop */
   .workshop-sec { background: var(--paper); padding: 5rem 2rem; border-top: 1px solid var(--line); }
   .workshop-meta { font-size: 0.95rem; color: var(--ink-soft); margin-bottom: 2rem; line-height: 1.7; }
@@ -751,440 +790,101 @@
       <p>We&rsquo;ll be using the northeast corner of the building. There is plenty of free parking, but space is limited &mdash; more info coming soon.</p>
     </div>
 
-    <div class="month-nav">
-      <button class="arrow" data-dir="-1" aria-label="Previous month">&larr; Previous</button>
-      <div class="month-label" id="month-label">January 2027</div>
-      <button class="arrow" data-dir="1" aria-label="Next month">Next &rarr;</button>
-    </div>
-
-    <!-- ── AUGUST 2026 ─────────────────────────── -->
-    <div class="month-view" data-label="August 2026">
-      <div class="cal">
-        <div class="cal-day-name">Sun</div>
-        <div class="cal-day-name">Mon</div>
-        <div class="cal-day-name">Tue</div>
-        <div class="cal-day-name">Wed</div>
-        <div class="cal-day-name">Thu</div>
-        <div class="cal-day-name">Fri</div>
-        <div class="cal-day-name">Sat</div>
-
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell has-class"><div class="cal-num">1</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
-
-        <div class="cal-cell"><div class="cal-num">2</div></div>
-        <div class="cal-cell"><div class="cal-num">3</div></div>
-        <div class="cal-cell"><div class="cal-num">4</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">5</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
-        <div class="cal-cell"><div class="cal-num">6</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">7</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">8</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
-
-        <div class="cal-cell"><div class="cal-num">9</div></div>
-        <div class="cal-cell"><div class="cal-num">10</div></div>
-        <div class="cal-cell"><div class="cal-num">11</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">12</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
-        <div class="cal-cell"><div class="cal-num">13</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">14</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">15</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
-
-        <div class="cal-cell"><div class="cal-num">16</div></div>
-        <div class="cal-cell"><div class="cal-num">17</div></div>
-        <div class="cal-cell"><div class="cal-num">18</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">19</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
-        <div class="cal-cell"><div class="cal-num">20</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">21</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">22</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
-
-        <div class="cal-cell"><div class="cal-num">23</div></div>
-        <div class="cal-cell"><div class="cal-num">24</div></div>
-        <div class="cal-cell"><div class="cal-num">25</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">26</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
-        <div class="cal-cell"><div class="cal-num">27</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">28</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">29</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
-
-        <div class="cal-cell"><div class="cal-num">30</div></div>
-        <div class="cal-cell"><div class="cal-num">31</div></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
+    <div class="week-nav">
+      <button class="wk-arrow" id="wk-prev" aria-label="Previous week">&larr;</button>
+      <div class="wk-label">
+        <div class="wk-range" id="wk-range"></div>
+        <button class="wk-today" id="wk-today">This week</button>
       </div>
+      <button class="wk-arrow" id="wk-next" aria-label="Next week">&rarr;</button>
     </div>
-
-    <!-- ── SEPTEMBER 2026 ─────────────────────── -->
-    <div class="month-view" data-label="September 2026">
-      <div class="themes">
-        <span class="themes-label">This month</span>
-        <div class="themes-list">
-          Room 9<span class="dot">&middot;</span>A Room With A View<span class="dot">&middot;</span>Harvest<span class="dot">&middot;</span>Metal<span class="dot">&middot;</span>Lungs
-        </div>
-      </div>
-      <div class="cal">
-        <div class="cal-day-name">Sun</div>
-        <div class="cal-day-name">Mon</div>
-        <div class="cal-day-name">Tue</div>
-        <div class="cal-day-name">Wed</div>
-        <div class="cal-day-name">Thu</div>
-        <div class="cal-day-name">Fri</div>
-        <div class="cal-day-name">Sat</div>
-
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell has-class"><div class="cal-num">1</div><div class="cal-class">Class<span class="time">8:00 &ndash; 9:00 am</span></div></div>
-        <div class="cal-cell"><div class="cal-num">2</div></div>
-        <div class="cal-cell"><div class="cal-num">3</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">4</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">5</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
-
-        <div class="cal-cell"><div class="cal-num">6</div></div>
-        <div class="cal-cell"><div class="cal-num">7</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">8</div><div class="cal-class">Class<span class="time">8:00 &ndash; 9:00 am</span></div></div>
-        <div class="cal-cell"><div class="cal-num">9</div></div>
-        <div class="cal-cell"><div class="cal-num">10</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">11</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">12</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
-
-        <div class="cal-cell"><div class="cal-num">13</div></div>
-        <div class="cal-cell"><div class="cal-num">14</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">15</div><div class="cal-class">Class<span class="time">8:00 &ndash; 9:00 am</span></div></div>
-        <div class="cal-cell"><div class="cal-num">16</div></div>
-        <div class="cal-cell"><div class="cal-num">17</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">18</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">19</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
-
-        <div class="cal-cell"><div class="cal-num">20</div></div>
-        <div class="cal-cell"><div class="cal-num">21</div></div>
-        <div class="cal-cell has-class">
-          <div class="cal-num">22</div>
-          <div class="cal-class">Class<span class="time">8:00 &ndash; 9:00 am</span></div>
-          <div class="cal-marker">Autumnal equinox</div>
-        </div>
-        <div class="cal-cell"><div class="cal-num">23</div></div>
-        <div class="cal-cell"><div class="cal-num">24</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">25</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">26</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
-
-        <div class="cal-cell"><div class="cal-num">27</div></div>
-        <div class="cal-cell"><div class="cal-num">28</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">29</div><div class="cal-class">Class<span class="time">8:00 &ndash; 9:00 am</span></div></div>
-        <div class="cal-cell"><div class="cal-num">30</div></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-      </div>
-    </div>
-
-    <!-- ── OCTOBER 2026 ────────────────────────── -->
-    <div class="month-view" data-label="October 2026">
-      <div class="cal">
-        <div class="cal-day-name">Sun</div>
-        <div class="cal-day-name">Mon</div>
-        <div class="cal-day-name">Tue</div>
-        <div class="cal-day-name">Wed</div>
-        <div class="cal-day-name">Thu</div>
-        <div class="cal-day-name">Fri</div>
-        <div class="cal-day-name">Sat</div>
-
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell"><div class="cal-num">1</div></div>
-        <div class="cal-cell"><div class="cal-num">2</div></div>
-        <div class="cal-cell"><div class="cal-num">3</div></div>
-
-        <div class="cal-cell"><div class="cal-num">4</div></div>
-        <div class="cal-cell"><div class="cal-num">5</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">6</div><div class="cal-class">Class<span class="time">8:00 &ndash; 9:00 am</span></div></div>
-        <div class="cal-cell"><div class="cal-num">7</div></div>
-        <div class="cal-cell"><div class="cal-num">8</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">9</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">10</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
-
-        <div class="cal-cell"><div class="cal-num">11</div></div>
-        <div class="cal-cell"><div class="cal-num">12</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">13</div><div class="cal-class">Class<span class="time">8:00 &ndash; 9:00 am</span></div></div>
-        <div class="cal-cell"><div class="cal-num">14</div></div>
-        <div class="cal-cell"><div class="cal-num">15</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">16</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">17</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
-
-        <div class="cal-cell"><div class="cal-num">18</div></div>
-        <div class="cal-cell"><div class="cal-num">19</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">20</div><div class="cal-class">Class<span class="time">8:00 &ndash; 9:00 am</span></div></div>
-        <div class="cal-cell"><div class="cal-num">21</div></div>
-        <div class="cal-cell"><div class="cal-num">22</div></div>
-        <div class="cal-cell has-class canceled"><div class="cal-num">23</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div><div class="cal-marker">Canceled</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">24</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
-
-        <div class="cal-cell"><div class="cal-num">25</div></div>
-        <div class="cal-cell"><div class="cal-num">26</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">27</div><div class="cal-class">Class<span class="time">8:00 &ndash; 9:00 am</span></div></div>
-        <div class="cal-cell"><div class="cal-num">28</div></div>
-        <div class="cal-cell"><div class="cal-num">29</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">30</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">31</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
-      </div>
-    </div>
-
-    <!-- ── NOVEMBER 2026 ───────────────────────── -->
-    <div class="month-view" data-label="November 2026">
-      <div class="cal">
-        <div class="cal-day-name">Sun</div>
-        <div class="cal-day-name">Mon</div>
-        <div class="cal-day-name">Tue</div>
-        <div class="cal-day-name">Wed</div>
-        <div class="cal-day-name">Thu</div>
-        <div class="cal-day-name">Fri</div>
-        <div class="cal-day-name">Sat</div>
-
-        <div class="cal-cell"><div class="cal-num">1</div></div>
-        <div class="cal-cell"><div class="cal-num">2</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">3</div><div class="cal-class">Class<span class="time">8:00 &ndash; 9:00 am</span></div></div>
-        <div class="cal-cell"><div class="cal-num">4</div></div>
-        <div class="cal-cell"><div class="cal-num">5</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">6</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">7</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
-
-        <div class="cal-cell"><div class="cal-num">8</div></div>
-        <div class="cal-cell"><div class="cal-num">9</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">10</div><div class="cal-class">Class<span class="time">8:00 &ndash; 9:00 am</span></div></div>
-        <div class="cal-cell"><div class="cal-num">11</div></div>
-        <div class="cal-cell"><div class="cal-num">12</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">13</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">14</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
-
-        <div class="cal-cell"><div class="cal-num">15</div></div>
-        <div class="cal-cell"><div class="cal-num">16</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">17</div><div class="cal-class">Class<span class="time">8:00 &ndash; 9:00 am</span></div></div>
-        <div class="cal-cell"><div class="cal-num">18</div></div>
-        <div class="cal-cell"><div class="cal-num">19</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">20</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">21</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
-
-        <div class="cal-cell"><div class="cal-num">22</div></div>
-        <div class="cal-cell"><div class="cal-num">23</div></div>
-        <div class="cal-cell"><div class="cal-num">24</div></div>
-        <div class="cal-cell"><div class="cal-num">25</div></div>
-        <div class="cal-cell"><div class="cal-num">26</div><div class="cal-marker">Thanksgiving</div></div>
-        <div class="cal-cell"><div class="cal-num">27</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">28</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
-
-        <div class="cal-cell"><div class="cal-num">29</div></div>
-        <div class="cal-cell"><div class="cal-num">30</div></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-      </div>
-
-      <p class="signup"><strong>December is a pause &mdash; there are no classes in December.</strong></p>
-    </div>
-
-    <!-- ── DECEMBER 2026 ───────────────────────── -->
-    <div class="month-view" data-label="December 2026">
-      <p class="schedule-lead">December is a pause. There are no classes this month.</p>
-    </div>
-
-    <!-- ── JANUARY 2027 ─────────────────────── -->
-    <div class="month-view active" data-label="January 2027">
-      <div class="cal">
-        <div class="cal-day-name">Sun</div>
-        <div class="cal-day-name">Mon</div>
-        <div class="cal-day-name">Tue</div>
-        <div class="cal-day-name">Wed</div>
-        <div class="cal-day-name">Thu</div>
-        <div class="cal-day-name">Fri</div>
-        <div class="cal-day-name">Sat</div>
-
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell"><div class="cal-num">1</div></div>
-        <div class="cal-cell"><div class="cal-num">2</div></div>
-
-        <div class="cal-cell"><div class="cal-num">3</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">4</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
-        <div class="cal-cell"><div class="cal-num">5</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">6</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">7</div><div class="cal-class">Class<span class="time">5:30 &ndash; 6:15 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">8</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">9</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
-
-        <div class="cal-cell"><div class="cal-num">10</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">11</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
-        <div class="cal-cell"><div class="cal-num">12</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">13</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">14</div><div class="cal-class">Class<span class="time">5:30 &ndash; 6:15 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">15</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">16</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
-
-        <div class="cal-cell"><div class="cal-num">17</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">18</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
-        <div class="cal-cell"><div class="cal-num">19</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">20</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">21</div><div class="cal-class">Class<span class="time">5:30 &ndash; 6:15 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">22</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">23</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
-
-        <div class="cal-cell"><div class="cal-num">24</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">25</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
-        <div class="cal-cell"><div class="cal-num">26</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">27</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">28</div><div class="cal-class">Class<span class="time">5:30 &ndash; 6:15 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">29</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">30</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
-
-        <div class="cal-cell"><div class="cal-num">31</div></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-      </div>
-    </div>
-
-    <!-- ── FEBRUARY 2027 ─────────────────────── -->
-    <div class="month-view" data-label="February 2027">
-      <div class="cal">
-        <div class="cal-day-name">Sun</div>
-        <div class="cal-day-name">Mon</div>
-        <div class="cal-day-name">Tue</div>
-        <div class="cal-day-name">Wed</div>
-        <div class="cal-day-name">Thu</div>
-        <div class="cal-day-name">Fri</div>
-        <div class="cal-day-name">Sat</div>
-
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell has-class"><div class="cal-num">1</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
-        <div class="cal-cell"><div class="cal-num">2</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">3</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">4</div><div class="cal-class">Class<span class="time">5:30 &ndash; 6:15 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">5</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">6</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
-
-        <div class="cal-cell has-class workshop"><div class="cal-num">7</div><div class="cal-class">Home Practice Intensive<span class="time">10:00 &ndash; 11:30 am</span></div><div class="cal-marker">Longevity</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">8</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
-        <div class="cal-cell"><div class="cal-num">9</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">10</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">11</div><div class="cal-class">Class<span class="time">5:30 &ndash; 6:15 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">12</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">13</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
-
-        <div class="cal-cell has-class workshop"><div class="cal-num">14</div><div class="cal-class">Home Practice Intensive<span class="time">10:00 &ndash; 11:30 am</span></div><div class="cal-marker">Immunity</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">15</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
-        <div class="cal-cell"><div class="cal-num">16</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">17</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">18</div><div class="cal-class">Class<span class="time">5:30 &ndash; 6:15 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">19</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">20</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
-
-        <div class="cal-cell has-class workshop"><div class="cal-num">21</div><div class="cal-class">Home Practice Intensive<span class="time">10:00 &ndash; 11:30 am</span></div><div class="cal-marker">Tenacity</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">22</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
-        <div class="cal-cell"><div class="cal-num">23</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">24</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">25</div><div class="cal-class">Class<span class="time">5:30 &ndash; 6:15 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">26</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">27</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
-
-        <div class="cal-cell has-class workshop"><div class="cal-num">28</div><div class="cal-class">Home Practice Intensive<span class="time">10:00 &ndash; 11:30 am</span></div><div class="cal-marker">Grounding</div></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-      </div>
-    </div>
-
-    <!-- ── MARCH 2027 ─────────────────────── -->
-    <div class="month-view" data-label="March 2027">
-      <div class="cal">
-        <div class="cal-day-name">Sun</div>
-        <div class="cal-day-name">Mon</div>
-        <div class="cal-day-name">Tue</div>
-        <div class="cal-day-name">Wed</div>
-        <div class="cal-day-name">Thu</div>
-        <div class="cal-day-name">Fri</div>
-        <div class="cal-day-name">Sat</div>
-
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell has-class"><div class="cal-num">1</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
-        <div class="cal-cell"><div class="cal-num">2</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">3</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">4</div><div class="cal-class">Class<span class="time">5:30 &ndash; 6:15 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">5</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">6</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
-
-        <div class="cal-cell"><div class="cal-num">7</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">8</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
-        <div class="cal-cell"><div class="cal-num">9</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">10</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">11</div><div class="cal-class">Class<span class="time">5:30 &ndash; 6:15 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">12</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">13</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
-
-        <div class="cal-cell"><div class="cal-num">14</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">15</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
-        <div class="cal-cell"><div class="cal-num">16</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">17</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">18</div><div class="cal-class">Class<span class="time">5:30 &ndash; 6:15 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">19</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">20</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div><div class="cal-marker">Spring equinox</div></div>
-
-        <div class="cal-cell"><div class="cal-num">21</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">22</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
-        <div class="cal-cell"><div class="cal-num">23</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">24</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">25</div><div class="cal-class">Class<span class="time">5:30 &ndash; 6:15 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">26</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
-        <div class="cal-cell has-class"><div class="cal-num">27</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
-
-        <div class="cal-cell"><div class="cal-num">28</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">29</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
-        <div class="cal-cell"><div class="cal-num">30</div></div>
-        <div class="cal-cell has-class"><div class="cal-num">31</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-        <div class="cal-cell empty"></div>
-      </div>
-    </div>
+    <div class="week" id="week" aria-live="polite"></div>
 
     <script>
+      /* ─────────────────────────────────────────────────────────────
+         SCHEDULE DATA — edit here.
+         CLASSES: repeating weekly classes (day: 0=Sun … 6=Sat).
+         EVENTS:  one-off items (workshops, markers).
+         CANCELED: dates + times of canceled classes, e.g. '2027-01-18 8:00 am'.
+         ───────────────────────────────────────────────────────────── */
+      var SEASON = { start: '2027-01-04', end: '2027-03-31' };
+      var CLASSES = [
+        { day: 1, start: '8:00 am',  end: '8:45 am'  },
+        { day: 3, start: '8:00 am',  end: '8:45 am'  },
+        { day: 4, start: '5:30 pm',  end: '6:15 pm'  },
+        { day: 5, start: '12:00 pm', end: '12:45 pm' },
+        { day: 6, start: '9:30 am',  end: '10:30 am' }
+      ];
+      var EVENTS = [
+        { date: '2027-02-07', title: 'Home Practice Intensive', note: 'Longevity', start: '10:00 am', end: '11:30 am', type: 'workshop', link: '#workshop' },
+        { date: '2027-02-14', title: 'Home Practice Intensive', note: 'Immunity',  start: '10:00 am', end: '11:30 am', type: 'workshop', link: '#workshop' },
+        { date: '2027-02-21', title: 'Home Practice Intensive', note: 'Tenacity',  start: '10:00 am', end: '11:30 am', type: 'workshop', link: '#workshop' },
+        { date: '2027-02-28', title: 'Home Practice Intensive', note: 'Grounding', start: '10:00 am', end: '11:30 am', type: 'workshop', link: '#workshop' },
+        { date: '2027-03-20', title: 'Spring equinox', type: 'marker' }
+      ];
+      var CANCELED = [];
+
       (function () {
-        var views = Array.prototype.slice.call(document.querySelectorAll('.month-view'));
-        var label = document.getElementById('month-label');
-        var arrows = document.querySelectorAll('.month-nav .arrow');
-        var idx = views.findIndex(function (v) { return v.classList.contains('active'); });
-        if (idx < 0) idx = 0;
-        function render() {
-          views.forEach(function (v, i) {
-            if (i === idx) { v.classList.add('active'); } else { v.classList.remove('active'); }
-          });
-          label.textContent = views[idx].getAttribute('data-label');
-          arrows[0].disabled = (idx === 0);
-          arrows[1].disabled = (idx === views.length - 1);
+        var DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+        var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        function parse(d) { var p = d.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
+        function iso(d) { return d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2); }
+        function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate()+n); return x; }
+        function weekStart(d) { return addDays(d, -d.getDay()); }
+        function mins(t) { var m = t.match(/(\d+):(\d+)\s*(am|pm)/i); var h = +m[1] % 12; if (m[3].toLowerCase()==='pm') h += 12; return h*60 + +m[2]; }
+        function span(a, b) { var pa = a.slice(-2), pb = b.slice(-2); return (pa === pb ? a.slice(0, -3) : a) + '\u2013' + b; }
+
+        var seasonStart = parse(SEASON.start), seasonEnd = parse(SEASON.end);
+        var first = weekStart(seasonStart), last = weekStart(seasonEnd);
+        var today = new Date(); today.setHours(0,0,0,0);
+        var thisWeek = weekStart(today);
+        var cur = thisWeek < first ? first : (thisWeek > last ? last : thisWeek);
+
+        var weekEl = document.getElementById('week'), rangeEl = document.getElementById('wk-range');
+        var prev = document.getElementById('wk-prev'), next = document.getElementById('wk-next'), todayBtn = document.getElementById('wk-today');
+
+        function itemsFor(d) {
+          var key = iso(d), out = [];
+          if (d >= seasonStart && d <= seasonEnd) {
+            CLASSES.forEach(function (c) {
+              if (c.day === d.getDay()) out.push({ title: 'Class', start: c.start, end: c.end, type: 'class',
+                canceled: CANCELED.indexOf(key + ' ' + c.start) > -1 });
+            });
+          }
+          EVENTS.forEach(function (e) { if (e.date === key) out.push(e); });
+          return out.sort(function (a, b) { return (a.start ? mins(a.start) : -1) - (b.start ? mins(b.start) : -1); });
         }
-        arrows.forEach(function (a) {
-          a.addEventListener('click', function () {
-            var dir = parseInt(a.getAttribute('data-dir'), 10);
-            var next = idx + dir;
-            if (next < 0 || next >= views.length) return;
-            idx = next;
-            render();
-          });
-        });
+
+        function render() {
+          var end = addDays(cur, 6);
+          rangeEl.textContent = MONTHS[cur.getMonth()] + ' ' + cur.getDate() + ' \u2013 ' +
+            (end.getMonth() !== cur.getMonth() ? MONTHS[end.getMonth()] + ' ' : '') + end.getDate() + ', ' + end.getFullYear();
+          var html = '';
+          for (var i = 0; i < 7; i++) {
+            var d = addDays(cur, i), items = itemsFor(d);
+            var isToday = d.getTime() === today.getTime();
+            html += '<div class="day' + (items.length ? '' : ' is-empty') + (isToday ? ' is-today' : '') + '">' +
+              '<div class="day-head"><span class="day-name">' + DAYS[i] + '</span><span class="day-num">' + d.getDate() + '</span></div>';
+            if (!items.length) html += '<div class="day-none">No class</div>';
+            items.forEach(function (it) {
+              if (it.type === 'marker') { html += '<div class="day-marker">' + it.title + '</div>'; return; }
+              var tag = it.link ? 'a href="' + it.link + '"' : 'div';
+              html += '<' + tag + ' class="slot ' + it.type + (it.canceled ? ' canceled' : '') + '">' +
+                '<span class="slot-time">' + span(it.start, it.end) + '</span>' +
+                '<span class="slot-title">' + (it.canceled ? 'Canceled' : it.title) + '</span>' +
+                (it.note ? '<span class="slot-note">' + it.note + '</span>' : '') +
+                '</' + (it.link ? 'a' : 'div') + '>';
+            });
+            html += '</div>';
+          }
+          weekEl.innerHTML = html;
+          prev.disabled = cur <= first;
+          next.disabled = cur >= last;
+          todayBtn.style.visibility = (cur.getTime() === Math.min(Math.max(thisWeek, first), last)) ? 'hidden' : 'visible';
+        }
+        prev.addEventListener('click', function () { if (cur > first) { cur = addDays(cur, -7); render(); } });
+        next.addEventListener('click', function () { if (cur < last) { cur = addDays(cur, 7); render(); } });
+        todayBtn.addEventListener('click', function () { cur = thisWeek < first ? first : (thisWeek > last ? last : thisWeek); render(); });
         render();
       })();
     </script>
