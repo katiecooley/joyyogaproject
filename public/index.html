@@ -400,6 +400,7 @@
   .cal-cell.workshop .cal-num,
   .cal-cell.workshop .cal-class { color: #fff; }
   .cal-cell.workshop .cal-class .time { color: rgba(255,255,255,0.75); }
+  .cal-cell.workshop .cal-marker { color: #fff; font-weight: 600; }
   .cal-cell.canceled .cal-class,
   .cal-cell.canceled .cal-class .time { text-decoration: line-through; color: var(--ink-soft); }
   .cal-marker {
@@ -633,6 +634,17 @@
   }
   .button:hover { background: var(--accent); }
 
+  /* Workshop */
+  .workshop-sec { background: var(--paper); padding: 5rem 2rem; border-top: 1px solid var(--line); }
+  .workshop-meta { font-size: 0.95rem; color: var(--ink-soft); margin-bottom: 2rem; line-height: 1.7; }
+  .workshop-meta strong { color: var(--ink); }
+  .workshop-intro { font-size: 1rem; color: var(--ink); line-height: 1.7; max-width: 60ch; margin-bottom: 2.25rem; }
+  .sessions { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .sessions li { background: var(--accent); color: #fff; padding: 1.25rem 1.1rem; }
+  .sessions .s-date { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.15em; opacity: 0.8; margin-bottom: 0.5rem; }
+  .sessions .s-topic { font-family: 'Fraunces', serif; font-size: 1.3rem; line-height: 1.2; }
+  @media (max-width: 720px) { .sessions { grid-template-columns: repeat(2, 1fr); } }
+
   /* Booking */
   .booking { background: var(--paper-alt); padding: 5rem 2rem; }
   .steps { list-style: none; border-top: 1px solid var(--line); }
@@ -676,6 +688,7 @@
     <div class="logo">Joy Yoga Project</div>
     <ul>
       <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#workshop">Workshop</a></li>
       <li><a href="#booking">How to take class</a></li>
     </ul>
   </div>
@@ -1053,7 +1066,7 @@
         <div class="cal-cell has-class"><div class="cal-num">5</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
         <div class="cal-cell has-class"><div class="cal-num">6</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
 
-        <div class="cal-cell"><div class="cal-num">7</div></div>
+        <div class="cal-cell has-class workshop"><div class="cal-num">7</div><div class="cal-class">Home Practice Intensive<span class="time">10:00 &ndash; 11:30 am</span></div><div class="cal-marker">Longevity</div></div>
         <div class="cal-cell has-class"><div class="cal-num">8</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
         <div class="cal-cell"><div class="cal-num">9</div></div>
         <div class="cal-cell has-class"><div class="cal-num">10</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
@@ -1061,7 +1074,7 @@
         <div class="cal-cell has-class"><div class="cal-num">12</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
         <div class="cal-cell has-class"><div class="cal-num">13</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
 
-        <div class="cal-cell"><div class="cal-num">14</div></div>
+        <div class="cal-cell has-class workshop"><div class="cal-num">14</div><div class="cal-class">Home Practice Intensive<span class="time">10:00 &ndash; 11:30 am</span></div><div class="cal-marker">Immunity</div></div>
         <div class="cal-cell has-class"><div class="cal-num">15</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
         <div class="cal-cell"><div class="cal-num">16</div></div>
         <div class="cal-cell has-class"><div class="cal-num">17</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
@@ -1069,7 +1082,7 @@
         <div class="cal-cell has-class"><div class="cal-num">19</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
         <div class="cal-cell has-class"><div class="cal-num">20</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
 
-        <div class="cal-cell"><div class="cal-num">21</div></div>
+        <div class="cal-cell has-class workshop"><div class="cal-num">21</div><div class="cal-class">Home Practice Intensive<span class="time">10:00 &ndash; 11:30 am</span></div><div class="cal-marker">Tenacity</div></div>
         <div class="cal-cell has-class"><div class="cal-num">22</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
         <div class="cal-cell"><div class="cal-num">23</div></div>
         <div class="cal-cell has-class"><div class="cal-num">24</div><div class="cal-class">Class<span class="time">8:00 &ndash; 8:45 am</span></div></div>
@@ -1077,7 +1090,7 @@
         <div class="cal-cell has-class"><div class="cal-num">26</div><div class="cal-class">Class<span class="time">12:00 &ndash; 12:45 pm</span></div></div>
         <div class="cal-cell has-class"><div class="cal-num">27</div><div class="cal-class">Class<span class="time">9:30 &ndash; 10:30 am</span></div></div>
 
-        <div class="cal-cell"><div class="cal-num">28</div></div>
+        <div class="cal-cell has-class workshop"><div class="cal-num">28</div><div class="cal-class">Home Practice Intensive<span class="time">10:00 &ndash; 11:30 am</span></div><div class="cal-marker">Grounding</div></div>
         <div class="cal-cell empty"></div>
         <div class="cal-cell empty"></div>
         <div class="cal-cell empty"></div>
@@ -1171,6 +1184,22 @@
   </div>
 </section>
 
+
+<section id="workshop" class="workshop-sec">
+  <div class="schedule-wide">
+    <div class="section-label">Workshop &middot; February 2027</div>
+    <h2 class="section-title">Home Practice Intensive.</h2>
+    <p class="workshop-meta"><strong>Four Sundays in February, 10:00 &ndash; 11:30 am</strong><br>
+    1328 S Southeast Blvd, Spokane (inside Cornerbooth Media)</p>
+    <p class="workshop-intro">A four-week series of longer sessions, each built around a single theme.</p>
+    <ol class="sessions">
+      <li><div class="s-date">Sun, Feb 7</div><div class="s-topic">Longevity</div></li>
+      <li><div class="s-date">Sun, Feb 14</div><div class="s-topic">Immunity</div></li>
+      <li><div class="s-date">Sun, Feb 21</div><div class="s-topic">Tenacity</div></li>
+      <li><div class="s-date">Sun, Feb 28</div><div class="s-topic">Grounding</div></li>
+    </ol>
+  </div>
+</section>
 
 <section id="booking" class="booking">
   <div class="schedule-wide">
