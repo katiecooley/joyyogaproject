@@ -679,7 +679,12 @@
   .workshop-meta strong { color: var(--ink); }
   .workshop-intro { font-size: 1rem; color: var(--ink); line-height: 1.7; max-width: 60ch; margin-bottom: 2.25rem; }
   .sessions { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-  .sessions li { background: var(--accent); color: #fff; padding: 1.25rem 1.1rem; }
+  .sessions li { background: var(--accent); color: #fff; padding: 0; display: flex; flex-direction: column; overflow: hidden; }
+  .sessions .s-card { display: block; background: #fff; padding: 0.6rem; }
+  .sessions .s-card img { width: 100%; height: auto; display: block; box-shadow: 0 2px 10px rgba(0,0,0,0.08); transition: transform .3s; }
+  .sessions .s-card:hover img { transform: scale(1.03); }
+  .sessions .s-body { padding: 1.1rem 1.1rem 1.25rem; }
+  .s-card-note { font-size: 0.82rem; color: var(--ink-soft); margin-top: 0.9rem; }
   .sessions .s-date { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.15em; opacity: 0.8; margin-bottom: 0.5rem; }
   .sessions .s-topic { font-family: 'Fraunces', serif; font-size: 1.3rem; line-height: 1.2; }
   .workshop-tagline { font-family: 'Fraunces', serif; font-size: 1.25rem; color: var(--accent); margin: -1rem 0 1.5rem; }
@@ -905,11 +910,12 @@
     <p class="workshop-intro">Each Sunday, we will explore a distinct practice through the lens of Katonah Yoga&reg;, unpacking the theory, techniques, and underlying intelligence of the postures. Together, we will explore how form, breath, repetition, and the thoughtful use of props can help us develop greater stability, mobility, resilience, and ease.</p>
     <h3 class="sessions-title">Four practices. Four intentions.</h3>
     <ol class="sessions">
-      <li><div class="s-date">Sun, Feb 7</div><div class="s-topic">Longevity</div><p class="s-desc">Cultivating the conditions for long-term wellbeing.</p></li>
-      <li><div class="s-date">Sun, Feb 14</div><div class="s-topic">Immunity</div><p class="s-desc">Developing internal space, adaptability, and resilience.</p></li>
-      <li><div class="s-date">Sun, Feb 21</div><div class="s-topic">Tenacity</div><p class="s-desc">Building stability, strength, and capacity.</p></li>
-      <li><div class="s-date">Sun, Feb 28</div><div class="s-topic">Grounding</div><p class="s-desc">Returning to center and establishing a foundation.</p></li>
+      <li><a class="s-card" href="img/card-longevity.jpg" target="_blank" rel="noopener" aria-label="View the Longevity practice card"><img src="img/card-longevity-sm.jpg" width="402" height="520" alt="Longevity practice card" loading="lazy"></a><div class="s-body"><div class="s-date">Sun, Feb 7</div><div class="s-topic">Longevity</div><p class="s-desc">Cultivating the conditions for long-term wellbeing.</p></div></li>
+      <li><a class="s-card" href="img/card-immunity.jpg" target="_blank" rel="noopener" aria-label="View the Immunity practice card"><img src="img/card-immunity-sm.jpg" width="402" height="520" alt="Immunity practice card" loading="lazy"></a><div class="s-body"><div class="s-date">Sun, Feb 14</div><div class="s-topic">Immunity</div><p class="s-desc">Developing internal space, adaptability, and resilience.</p></div></li>
+      <li><a class="s-card" href="img/card-tenacity.jpg" target="_blank" rel="noopener" aria-label="View the Tenacity practice card"><img src="img/card-tenacity-sm.jpg" width="402" height="520" alt="Tenacity practice card" loading="lazy"></a><div class="s-body"><div class="s-date">Sun, Feb 21</div><div class="s-topic">Tenacity</div><p class="s-desc">Building stability, strength, and capacity.</p></div></li>
+      <li><a class="s-card" href="img/card-grounding.jpg" target="_blank" rel="noopener" aria-label="View the Grounding practice card"><img src="img/card-grounding-sm.jpg" width="402" height="520" alt="Grounding practice card" loading="lazy"></a><div class="s-body"><div class="s-date">Sun, Feb 28</div><div class="s-topic">Grounding</div><p class="s-desc">Returning to center and establishing a foundation.</p></div></li>
     </ol>
+    <p class="s-card-note">Tap a card to see it full size.</p>
     <p class="workshop-intro" style="margin-top:2.25rem">Each participant will receive a beautifully designed collection of illustrated practice cards to support their exploration at home. These cards are yours to keep, revisit, and work with long after the intensive concludes.</p>
     <p class="workshop-intro"><span class="pull">The intention is not to perfect a series of postures, but to develop a more informed relationship with your body and a practice that can evolve alongside you.</span></p>
     <div class="workshop-cost">
